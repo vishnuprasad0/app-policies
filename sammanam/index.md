@@ -5,10 +5,10 @@ title: Sammanam Privacy Policy
 
 # Privacy Policy — Sammanam (സമ്മാനം)
 
-**Last updated:** 2026-12-14  
+**Last updated:** 2026-12-24  
 **Package ID:** `com.appmavens.sammanam`
 
-Sammanam ("the app") is an offline-first gift-money ledger for functions (weddings, housewarmings, panapayattu, and family events). It is built to keep your family's ledger on your phone without accounts, ads, or trackers.
+Sammanam ("the app") is a phone-first gift-money and gold ledger for family functions (weddings, housewarmings, panapayattu, and other events), designed around local storage paired optionally with your family's own Google Sheet in Google Drive — with no developer accounts, ads, or trackers.
 
 ## 1. No ads, no analytics, no developer servers
 
@@ -24,18 +24,18 @@ All ledger data you enter is stored locally in a SQLite database (`sammanam.db`)
 - **Families:** names, house names (വീട്ടുപേര്), places, relations, optional phone numbers, notes, and expected-return rules.
 - **Gift entries:** monetary amounts (stored as integer paise), gold weights (stored as integer milligrams), item descriptions, payment modes, notes, and timestamps.
 - **App preferences:** selected language, theme mode, household name, default expected-return rule, gold display unit, and whether you have seen the welcome guide.
-- **Sync state (if you use Google Drive sync):** your signed-in Google email address, the Drive spreadsheet ID created by the app, a randomly generated local device ID (UUID), and sync timestamps.
+- **Sync state (when connected to your family's Google Sheet):** your signed-in Google email address, the spreadsheet ID created by the app, a randomly generated local device ID (UUID), and sync timestamps.
 
-## 3. Optional Google Drive sync
+## 3. Your family's Google Sheet (optional sync)
 
-You can use Sammanam indefinitely without signing in to Google or connecting to the internet.
+Sammanam saves every entry on your phone first and never waits for the network while recording gifts at a function, so you can also use it without signing in.
 
-If you choose to turn on **Sync with Google Drive** in Settings:
+When you connect **Family Google Sheet** in onboarding or Settings:
 
 - Sammanam asks Google Sign-In for a single non-sensitive OAuth scope: `https://www.googleapis.com/auth/drive.file`.
-- With `drive.file`, Sammanam can **only access the spreadsheet it creates itself** (named `Sammanam` or `Sammanam — <household name>`). It cannot list, read, modify, or delete any other files in your Google Drive.
-- Your ledger rows (functions, families, gift entries, balances, and household name) are written directly from your phone to Google Sheets / Google Drive over HTTPS. Nothing passes through any third-party or developer server.
-- Your Google email address is shown in Settings so you know which account holds the backup sheet, and is cleared when you sign out.
+- With `drive.file`, Sammanam can **only access the Google Sheet it creates itself** (named `Sammanam` or `Sammanam — <household name>`). It cannot list, read, modify, or delete any other files in your Google Drive.
+- Your ledger rows (functions, families, gift entries, balances, and household name) mirror directly between your phones and your family's Google Sheet over HTTPS. Nothing passes through any third-party or developer server.
+- Your Google email address is shown so you know which account owns the sheet, and is cleared when you sign out.
 
 ## 4. Sharing and data export
 
@@ -48,7 +48,7 @@ When you explicitly tap **Share** on a function or family, or **Export data** in
 
 Sammanam requests only one Android manifest permission:
 
-- `INTERNET` — used solely when you sign in to Google Drive, run sync or restore, or tap **Open sheet in Drive**. Entering gifts and viewing balances never triggers network requests.
+- `INTERNET` — used solely when you sign in to Google, sync or restore your family's Google Sheet, or tap **Open family Google Sheet**. Entering gifts and viewing balances always runs locally and never triggers or waits for network requests.
 
 Sammanam does **not** request access to your Contacts, Location, Camera, Microphone, Call logs, or broad external storage.
 
